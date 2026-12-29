@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arcana Tarot 1909 · Undian Kartu Tarot</title>
+  <link rel="stylesheet" href="/styles/base.css" />
+  <link rel="stylesheet" href="/styles/table.css" />
+  <link rel="stylesheet" href="/styles/stage.css" />
+  <link rel="stylesheet" href="/styles/drawer.css" />
+</head>
+<body>
+  <div class="poni-toast" id="poni-toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="poni-dot" aria-hidden="true"></span>
+    <span class="poni-text" id="poni-text"></span>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-sigil" aria-hidden="true">✦</span>
+        <div>
+          <h1>Arcana Tarot 1909</h1>
+          <p class="subtitle">78 Kartu Rider-Waite-Smith · Offline · Meja Bacaan Interaktif</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="control-dock" aria-label="Pengaturan undian">
+          <div class="dock-item">
+            <span class="dock-label">Dek</span>
+            <div class="seg-group" role="group" aria-label="Pilihan dek kartu">
+              <button type="button" class="seg-btn is-active" data-deck="full" aria-pressed="true">78 Kartu</button>
+              <button type="button" class="seg-btn" data-deck="major" aria-pressed="false">22 Mayor</button>
+            </div>
+          </div>
+
+          <span class="dock-divider" aria-hidden="true"></span>
+
+          <div class="dock-item">
+            <span class="dock-label">Tebaran</span>
+            <div class="seg-group" role="group" aria-label="Mode tebaran kartu">
+              <button type="button" class="seg-btn is-active" data-mode="single" aria-pressed="true">1 Kartu</button>
+              <button type="button" class="seg-btn" data-mode="three" aria-pressed="false">3 Kartu</button>
+            </div>
+          </div>
+
+          <span class="dock-divider" aria-hidden="true"></span>
+
+          <button
+            type="button"
+            class="switch-btn is-on"
+            id="reverse-toggle"
+            role="switch"
+            aria-checked="true"
+            title="Izinkan kartu muncul terbalik 180° (biasanya menandakan refleksi batin, energi tertahan, atau peringatan)"
+          >
+            <span class="switch-track" aria-hidden="true">
+              <span class="switch-thumb"></span>
+            </span>
+            <span class="switch-label">Kartu Terbalik</span>
+          </button>
+
+          <span class="dock-divider" aria-hidden="true"></span>
+
+          <button
+            type="button"
+            class="dock-ghost-btn"
+            id="history-btn"
+            aria-expanded="false"
+            aria-controls="history-drawer"
+          >
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5M3.5 4v4.5H8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Riwayat</span>
+            <span class="count-badge" id="history-count">0</span>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="shuffle-deck-btn"
+          id="shuffle-btn"
+          aria-label="Kocok ulang dek kartu"
+          title="Klik tumpukan kartu untuk mengocok dek secara visual"
+        >
+          <span class="mini-deck" aria-hidden="true">
+            <img src="/images/back.webp" alt="" class="mini-deck-card c1" />
+            <img src="/images/back.webp" alt="" class="mini-deck-card c2" />
+            <img src="/images/back.webp" alt="" class="mini-deck-card c3" />
+          </span>
+          <span class="shuffle-btn-copy">
+            <strong>Kocok</strong>
+            <small>Ulang Dek</small>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="topic-bar" aria-label="Fokus bacaan dan alat sesi">
+      <div class="topic-group">
+        <span class="topic-label">Fokus Bacaan</span>
+        <div class="topic-chips" id="topic-chips" role="group" aria-label="Pilih topik"></div>
+      </div>
+
+      <div class="session-tools">
+        <label class="session-field" for="reader-name">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <path d="M5 20c1.4-3.6 4.1-5.4 7-5.4s5.6 1.8 7 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <input id="reader-name" type="text" maxlength="40" placeholder="Nama teman..." autocomplete="off" aria-label="Nama teman yang sedang dibacakan" />
+          <button type="button" id="reader-name-clear" class="field-clear-btn" aria-label="Hapus nama" hidden>✕</button>
+        </label>
+
+        <form class="quick-pick-form" id="quick-pick-form">
+          <label class="sr-only" for="quick-pick-input">Pilih kartu berdasarkan nomor</label>
+          <input
+            id="quick-pick-input"
+            type="text"
+            inputmode="numeric"
+            placeholder="Pilih no. 1–78"
+            autocomplete="off"
+            title="Ketik satu atau beberapa nomor kartu (contoh: 17 atau 12, 37, 64) lalu tekan Enter"
+          />
+          <button type="submit" class="quick-pick-btn">Pilih</button>
+        </form>
+      </div>
+    </nav>
+
+    <main class="table-surface" aria-label="Meja Bacaan Tarot">
+      <svg class="table-cloth-svg" viewBox="0 0 1600 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="cloth-glow" cx="50%" cy="46%" r="52%">
+            <stop offset="0%" stop-color="#f5d99b" stop-opacity="0.16" />
+            <stop offset="62%" stop-color="#b8934b" stop-opacity="0.05" />
+            <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect x="0" y="0" width="1600" height="760" fill="url(#cloth-glow)" />
+        <rect x="20" y="20" width="1560" height="720" rx="18" fill="none" stroke="#e6c37a" stroke-width="1.2" stroke-opacity="0.34" />
+        <rect x="30" y="30" width="1540" height="700" rx="13" fill="none" stroke="#e6c37a" stroke-width="0.7" stroke-opacity="0.2" stroke-dasharray="6 5" />
+        <circle cx="800" cy="400" r="300" fill="none" stroke="#f5d99b" stroke-width="1" stroke-opacity="0.16" />
+        <circle cx="800" cy="400" r="248" fill="none" stroke="#e6c37a" stroke-width="0.8" stroke-opacity="0.14" stroke-dasharray="4 6" />
+        <circle cx="800" cy="400" r="185" fill="none" stroke="#e6c37a" stroke-width="0.7" stroke-opacity="0.11" />
+        <path d="M800 84 L800 116 M800 684 L800 716 M484 400 L516 400 M1084 400 L1116 400" stroke="#f5d99b" stroke-width="1.3" stroke-opacity="0.32" />
+        <path d="M800 148 L809 175 L836 184 L809 193 L800 220 L791 193 L764 184 L791 175 Z" fill="#f5d99b" fill-opacity="0.18" />
+        <path d="M52 52 L82 52 M52 52 L52 82 M1548 52 L1518 52 M1548 52 L1548 82 M52 708 L82 708 M52 708 L52 678 M1548 708 L1518 708 M1548 708 L1548 678" stroke="#f5d99b" stroke-width="1.6" stroke-opacity="0.45" />
+        <circle cx="52" cy="52" r="3" fill="#f5d99b" fill-opacity="0.55" />
+        <circle cx="1548" cy="52" r="3" fill="#f5d99b" fill-opacity="0.55" />
+        <circle cx="52" cy="708" r="3" fill="#f5d99b" fill-opacity="0.55" />
+        <circle cx="1548" cy="708" r="3" fill="#f5d99b" fill-opacity="0.55" />
+        <path d="M128 380 A34 34 0 1 0 128 424 A26 26 0 1 1 128 380 Z" fill="#e6c37a" fill-opacity="0.16" />
+        <path d="M1472 380 A34 34 0 1 1 1472 424 A26 26 0 1 0 1472 380 Z" fill="#e6c37a" fill-opacity="0.16" />
+      </svg>
+
+      <section class="deck-section" id="deck-section" aria-label="Dek Kartu Tarot">
+        <div class="deck-board" id="deck-board"></div>
+      </section>
+
+      <section class="altar-strip" id="altar-strip" aria-label="Ringkasan altar pilihan kartu"></section>
+    </main>
+  </div>
+
+  <div class="reading-stage" id="reading-stage" role="dialog" aria-modal="true" aria-label="Panggung Bacaan Kartu" hidden>
+    <div class="stage-ambient" aria-hidden="true"></div>
+    <button type="button" class="icon-btn stage-close-btn" id="stage-close-top" aria-label="Tutup panggung bacaan">✕</button>
+    <div class="stage-content" id="stage-content"></div>
+    <div class="stage-actions">
+      <button type="button" class="stage-btn" id="stage-close-btn">Tutup &amp; Lihat Meja</button>
+      <button type="button" class="stage-btn is-primary" id="stage-shuffle-btn">Kocok &amp; Tarik Lagi</button>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="history-backdrop" hidden></div>
+  <aside class="history-drawer" id="history-drawer" role="dialog" aria-modal="true" aria-labelledby="history-title" hidden>
+    <div class="drawer-header">
+      <div>
+        <h2 id="history-title">Riwayat Bacaan</h2>
+        <p class="drawer-subtitle">Tersimpan permanen di folder data lokal</p>
+      </div>
+      <button type="button" class="icon-btn" id="history-close" aria-label="Tutup panel riwayat">✕</button>
+    </div>
+
+    <div class="history-search-wrap">
+      <input
+        id="history-search"
+        type="search"
+        class="history-search-input"
+        placeholder="Cari nama teman, topik, atau kartu..."
+        aria-label="Cari riwayat berdasarkan nama teman, topik, atau kartu"
+      />
+    </div>
+
+    <div class="drawer-body" id="history-list">
+      <p class="history-empty">Belum ada bacaan tersimpan. Selesaikan satu undian untuk menyimpannya di sini.</p>
+    </div>
+
+    <div class="drawer-footer">
+      <p class="attribution-note">
+        Ilustrasi 1909 Rider-Waite-Smith (Public Domain) · Data oleh Taro's Tarot (CC BY 4.0)
+      </p>
+      <button type="button" class="pill-btn danger-btn" id="history-clear-btn">Hapus Semua</button>
+    </div>
+  </aside>
+
+  <dialog class="card-modal" id="card-modal" aria-labelledby="card-modal-title">
+    <div class="card-modal-inner">
+      <button type="button" class="icon-btn modal-close" id="card-modal-close" aria-label="Tutup detail kartu">✕</button>
+      <div class="modal-art-wrap" id="modal-art-wrap">
+        <img id="modal-card-img" src="" alt="" class="modal-card-img" />
+      </div>
+      <div class="modal-body" id="modal-card-body"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

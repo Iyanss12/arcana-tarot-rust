@@ -1,0 +1,9 @@
+﻿# Build artifacts & binaries
+target/
+*.exe
+*.tmp
+
+# Runtime / private local data
+data/browser_profile/
+data/picked_cards.json
+data/reading_history.jsonl

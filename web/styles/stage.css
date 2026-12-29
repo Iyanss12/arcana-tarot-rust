@@ -1,0 +1,405 @@
+/* Center-Stage Frosted Blur-Glass Reading Overlay */
+.reading-stage[hidden] {
+  display: none;
+}
+
+.reading-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 28px 34px;
+  background: rgba(6, 9, 18, 0.56);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+}
+
+.stage-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 44%, rgba(245, 217, 155, 0.14), transparent 48%);
+}
+
+.stage-close-btn {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  z-index: 64;
+  background: rgba(16, 20, 38, 0.72);
+  backdrop-filter: blur(12px);
+}
+
+.stage-content {
+  position: relative;
+  z-index: 62;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.stage-reader-banner {
+  padding: 7px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 217, 155, 0.42);
+  background: rgba(16, 20, 38, 0.76);
+  backdrop-filter: blur(14px);
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  letter-spacing: 0.03em;
+  color: var(--gold-bright);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+
+/* 1-Card Hero Stage */
+.stage-hero {
+  width: min(960px, 94vw);
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  padding: 30px 34px;
+  border-radius: 22px;
+  border: 1px solid rgba(245, 217, 155, 0.34);
+  background: rgba(16, 20, 38, 0.68);
+  backdrop-filter: blur(22px) saturate(130%);
+  -webkit-backdrop-filter: blur(22px) saturate(130%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.14),
+    0 28px 72px rgba(0, 0, 0, 0.64);
+}
+
+/* 3-Card Grand Triptych Stage */
+.stage-triptych {
+  width: min(1400px, 95vw);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.stage-glass-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(245, 217, 155, 0.3);
+  background: rgba(16, 20, 38, 0.68);
+  backdrop-filter: blur(22px) saturate(130%);
+  -webkit-backdrop-filter: blur(22px) saturate(130%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.12),
+    0 22px 58px rgba(0, 0, 0, 0.58);
+}
+
+/* 3D Card Flip Showcase */
+.stage-flip-scene {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  perspective: 1200px;
+  border-radius: 12px;
+  cursor: zoom-in;
+}
+
+.stage-hero .stage-flip-scene {
+  width: 264px;
+  height: 464px;
+}
+
+.stage-triptych .stage-flip-scene {
+  width: 186px;
+  height: 327px;
+}
+
+.stage-flip-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  border-radius: 12px;
+  transform: rotateY(180deg);
+}
+
+.stage-flip-face {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--gold-bright);
+  background: #0f1324;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.64), 0 0 28px rgba(230, 195, 122, 0.22);
+}
+
+.stage-flip-back {
+  transform: rotateY(0deg);
+  z-index: 1;
+}
+
+.stage-flip-front {
+  transform: rotateY(180deg);
+  z-index: 2;
+}
+
+.stage-flip-front.is-reversed {
+  border-color: var(--accent-rev);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.64), 0 0 28px rgba(226, 157, 141, 0.24);
+}
+
+.stage-flip-front.is-reversed .card-img {
+  transform: rotate(180deg);
+}
+
+.zoom-hint {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font-size: 12px;
+  line-height: 1;
+  padding: 5px 7px;
+  border-radius: 7px;
+  background: rgba(11, 13, 23, 0.84);
+  color: var(--gold-bright);
+  border: 1px solid rgba(230, 195, 122, 0.45);
+}
+
+.stage-info {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.stage-triptych .stage-info {
+  text-align: center;
+  align-items: center;
+  gap: 7px;
+}
+
+.slot-badge {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.reveal-header-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.stage-triptych .reveal-header-row {
+  justify-content: center;
+}
+
+.orientation-badge,
+.yesno-badge {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(142, 209, 178, 0.5);
+  color: var(--accent-up);
+  background: rgba(142, 209, 178, 0.12);
+}
+
+.orientation-badge.is-reversed,
+.yesno-badge.is-no {
+  border-color: rgba(226, 157, 141, 0.5);
+  color: var(--accent-rev);
+  background: rgba(226, 157, 141, 0.12);
+}
+
+.yesno-badge.is-maybe {
+  border-color: rgba(214, 197, 139, 0.5);
+  color: var(--accent-mid);
+  background: rgba(214, 197, 139, 0.12);
+}
+
+.stage-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--gold-bright);
+  letter-spacing: 0.02em;
+}
+
+.stage-triptych .stage-title {
+  font-size: 21px;
+}
+
+.stage-meta {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.stage-meaning {
+  margin: 2px 0 0;
+  font-size: 15.5px;
+  line-height: 1.56;
+  color: var(--text-main);
+}
+
+.stage-triptych .stage-meaning {
+  font-size: 13px;
+  line-height: 1.48;
+}
+
+.stage-yesno-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--gold-bright);
+  font-style: italic;
+  opacity: 0.9;
+}
+
+.keyword-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.stage-triptych .keyword-row {
+  justify-content: center;
+}
+
+.keyword-pill {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(230, 195, 122, 0.14);
+  border: 1px solid var(--gold-dim);
+  color: var(--text-main);
+}
+
+.stage-actions {
+  position: relative;
+  z-index: 62;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.stage-btn {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 195, 122, 0.36);
+  background: rgba(18, 22, 40, 0.8);
+  backdrop-filter: blur(12px);
+  color: var(--text-main);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out, scale 140ms ease-out;
+}
+
+.stage-btn:hover {
+  border-color: var(--gold-bright);
+}
+
+.stage-btn.is-primary {
+  background: linear-gradient(135deg, #d9b15f, #f2d590);
+  border-color: var(--gold-bright);
+  color: #151822;
+  font-weight: 600;
+}
+
+.stage-btn.is-primary:hover {
+  box-shadow: 0 8px 24px rgba(230, 195, 122, 0.36);
+}
+
+.stage-btn:active {
+  scale: 0.96;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reading-stage:not([hidden]) {
+    animation: stage-fade-in 240ms ease-out both;
+  }
+
+  .stage-hero,
+  .stage-glass-card {
+    animation: panel-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--idx, 0) * 140ms);
+  }
+
+  .stage-flip-inner {
+    animation: stage-card-flip 780ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--idx, 0) * 180ms + 90ms);
+  }
+}
+
+@keyframes stage-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes panel-rise {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes stage-card-flip {
+  0% {
+    transform: rotateY(0deg) scale(0.92);
+  }
+  52% {
+    transform: rotateY(108deg) scale(1.04);
+  }
+  100% {
+    transform: rotateY(180deg) scale(1);
+  }
+}
+
+@media (max-width: 1120px) {
+  .stage-hero {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .stage-hero .reveal-header-row,
+  .stage-hero .keyword-row {
+    justify-content: center;
+  }
+
+  .stage-triptych {
+    grid-template-columns: 1fr;
+    max-height: 76vh;
+    overflow-y: auto;
+  }
+}
