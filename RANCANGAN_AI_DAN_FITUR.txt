@@ -1,0 +1,98 @@
+================================================================
+RANCANGAN ARSITEKTUR & ROADMAP — ARCANA TAROT 1909 (LAB v2)
+Tanggal dibuat : 2026-12-22
+Status         : Dokumen Diskusi (Hidup / Dapat Ditambah Kapan Saja)
+================================================================
+
+1. STATUS ARSITEKTUR SAAT INI
+----------------------------------------------------------------
+- Backend  : 100% Rust (zero external Cargo dependencies)
+             Server HTTP lokal (127.0.0.1:8766), routing, manajemen
+             skin eksternal (anti path-traversal), penyimpanan RAM,
+             dan peluncur jendela aplikasi.
+- Frontend : HTML, CSS, JavaScript modular terbundel offline di
+             dalam satu file binary tarot_rust_lab.exe (~3.65 MB).
+- Aset     : 78 kartu RWS 1909 terbundel + 5 skin eksternal WebP
+             di data\skins\ (lenormand-klasik, soimoi, marseille,
+             vieville, oswald-wirth).
+
+2. TUJUAN & FASE PENGGUNAAN
+----------------------------------------------------------------
+- Fase Sekarang (Discord Party Mode):
+  * Dipakai untuk main bareng dan membacakan kartu satu per satu
+    untuk teman-teman di Discord.
+  * Setelah satu orang selesai, riwayat dihapus/reset lalu ganti
+    orang berikutnya.
+  * Pembacaan saat ini masih dibantu langsung oleh asisten suara
+    (Madam) dengan membaca endpoint lokal di RAM.
+  * Prioritas: cepat, ringan, hemat tulis disk/SSD, dan privasi.
+
+- Fase Berikutnya (AI Lokal / Go Public):
+  * Ditambahkan saat integrasi AI & TTS siap.
+  * Rencana fitur personal: profil pengguna persisten, jurnal
+    tarot pribadi, daily spread singkat, dan aura dinamis antar
+    kartu atau sesi.
+
+3. PENYIMPANAN RIWAYAT DI RAM (IN-MEMORY)
+----------------------------------------------------------------
+- Keputusan: State kartu terpilih & riwayat bacaan aktif di LAB v2
+  disimpan murni di RAM (bukan file JSON/JSONL di disk).
+- Manfaat:
+  * Nol beban baca/tulis SSD saat memilih, mengocok, atau reset.
+  * Akses instan oleh backend Rust dan endpoint /api/state serta
+    /api/history.
+  * Privasi penuh: otomatis bersih ketika aplikasi ditutup.
+- Catatan: Folder data\skins\ tetap di disk karena berisi aset
+  gambar statis (read-only saat dipakai).
+
+4. STRATEGI AI LOKAL (4B PARAMETER · VRAM 12 GB)
+----------------------------------------------------------------
+- Tantangan yang dicatat:
+  * Model lokal 4B parameter berisiko halusinasi bila disuruh
+    mengarang bebas dari nol.
+  * Batas context window membuat AI berhenti/error jika riwayat
+    percakapan menumpuk terlalu panjang.
+  * Kecepatan respon lokal (~10–30 detik) lebih lambat dibanding
+    API cloud seperti live TikTok.
+  * Kualitas suara TTS lokal cenderung kaku/aneh dibanding suara
+    neural alami.
+
+- Solusi Arsitektur (Hybrid Deterministic + LLM):
+  1) Context Injection Ramping:
+     Jangan kirim seluruh 78 kartu atau seluruh log panjang.
+     Backend Rust cukup menyuntikkan fakta deterministik dari
+     kartu yang sedang aktif di meja (misal 1–3 kartu):
+     nama, posisi (tegak/terbalik), elemen, astrologi, yes/no,
+     makna inti, topik, dan lensa baca.
+     Tugas LLM hanya menyusun sintesis bahasa yang hangat dan
+     runtut tanpa mengarang arti dasar.
+  2) Manajemen Context Window (Anti Penuh):
+     - Gunakan sliding window untuk giliran aktif.
+     - Pisahkan konteks per sesi/nama teman agar tidak tercampur.
+     - Bila satu orang meminta banyak bacaan beruntun, ringkas
+       sesi lama menjadi poin singkat (bukan menempelkan log utuh).
+  3) Pemisahan Otak Teks & Suara (TTS):
+     - Analisis logika & narasi teks dibuat terstruktur terlebih
+       dahulu agar tetap rinci dan tidak terburu-buru.
+     - Sintesis suara dipisah sebagai modul TTS tersendiri sehingga
+       mudah diganti ke suara neural berkualitas lebih natural
+       tanpa mengubah mesin pembacaan tarot.
+
+5. DAFTAR IDE PENGEMBANGAN BESOK / MASA DEPAN
+----------------------------------------------------------------
+[ ] Evaluasi & uji coba bridge AI lokal (Ollama / OpenAI-compatible
+    localhost) dengan template prompt deterministik.
+[ ] Profil pengguna persisten opsional (khusus mode personal/publik).
+[ ] Jurnal tarot pribadi untuk mencatat refleksi pasca bacaan.
+[ ] Mode Daily Spread (tarikan harian singkat).
+[ ] Aura visual dinamis antar kartu untuk menampilkan harmoni atau
+    ketegangan elemen secara langsung di meja.
+[ ] Evaluasi opsi TTS berkualitas tinggi yang tetap ringan.
+[ ] Penataan jalur audio Discord (Virtual Cable / VoiceMeeter)
+    bila diperlukan agar suara pembaca tidak memantul.
+
+6. CATATAN PEMBARUAN DOKUMEN
+----------------------------------------------------------------
+- 2026-12-22: Draft awal dibuat dari sesi diskusi desain.
+              Perbaikan dropdown gelap & pemindahan riwayat LAB v2
+              ke RAM langsung diterapkan di hari yang sama.

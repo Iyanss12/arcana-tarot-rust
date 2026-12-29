@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="id" data-theme="midnight" data-front-filter="original">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>[LAB v2] Arcana Tarot 1909</title>
+  <link rel="stylesheet" href="/styles/base.css" />
+  <link rel="stylesheet" href="/styles/themes.css" />
+  <link rel="stylesheet" href="/styles/table.css" />
+  <link rel="stylesheet" href="/styles/stage.css" />
+  <link rel="stylesheet" href="/styles/drawer.css" />
+  <link rel="stylesheet" href="/styles/grimoire.css" />
+  <link rel="stylesheet" href="/styles/mystic.css" />
+</head>
+<body>
+  <div class="poni-toast" id="poni-toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="poni-dot" aria-hidden="true"></span>
+    <span class="poni-text" id="poni-text"></span>
+  </div>
+
+  <button type="button" class="exit-focus-pill" id="exit-focus-btn" aria-label="Keluar dari Mode Fokus">
+    Keluar Fokus (F)
+  </button>
+
+  <div class="app-shell">
+    <header class="topbar" id="topbar">
+      <div class="brand">
+        <span class="brand-sigil" aria-hidden="true">✦</span>
+        <div>
+          <div class="brand-title-row">
+            <h1>Arcana Tarot 1909</h1>
+            <span class="lab-badge">LAB v2</span>
+          </div>
+          <p class="subtitle" id="app-subtitle">Rider-Waite-Smith 1909 · 78 Kartu</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="control-dock" aria-label="Pengaturan profil dek dan sesi">
+          <label class="dock-select-wrap" for="deck-select">
+            <span class="dock-label">Dek</span>
+            <select id="deck-select" class="dock-select" aria-label="Pilih dek kartu"></select>
+          </label>
+
+          <span class="dock-divider" aria-hidden="true"></span>
+
+          <label class="dock-select-wrap" for="spread-select">
+            <span class="dock-label">Tebaran</span>
+            <select id="spread-select" class="dock-select" aria-label="Pilih pola tebaran"></select>
+          </label>
+
+          <span class="dock-divider" aria-hidden="true"></span>
+
+          <label class="dock-select-wrap" for="lens-select">
+            <span class="dock-label">Lensa</span>
+            <select id="lens-select" class="dock-select" aria-label="Pilih lensa baca"></select>
+          </label>
+
+          <span class="dock-divider" aria-hidden="true"></span>
+
+          <button
+            type="button"
+            class="switch-btn is-on"
+            id="reverse-toggle"
+            role="switch"
+            aria-checked="true"
+            title="Izinkan kartu muncul terbalik 180° (otomatis nonaktif pada Lenormand)"
+          >
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            <span class="switch-label">Terbalik</span>
+          </button>
+
+          <span class="dock-divider" aria-hidden="true"></span>
+
+          <button type="button" class="dock-ghost-btn" id="skin-btn" aria-expanded="false" aria-controls="skin-popover">
+            <span>Tema &amp; Skin</span>
+          </button>
+
+          <button type="button" class="dock-ghost-btn" id="grimoire-btn" aria-expanded="false" aria-controls="grimoire-drawer">
+            <span>Grimoire</span>
+            <span class="count-badge" id="grimoire-count">0</span>
+          </button>
+
+          <button type="button" class="dock-ghost-btn" id="history-btn" aria-expanded="false" aria-controls="history-drawer">
+            <span>Riwayat</span>
+            <span class="count-badge" id="history-count">0</span>
+          </button>
+
+          <button type="button" class="dock-ghost-btn icon-chip" id="mute-btn" aria-pressed="true" title="Toggle suara (M)">
+            <span class="mute-label">Suara</span>
+          </button>
+
+          <button type="button" class="dock-ghost-btn icon-chip" id="fx-toggle-btn" title="Hentikan atau jalankan efek lilin &amp; partikel">
+            <span class="fx-label">Jeda Efek</span>
+          </button>
+
+          <button type="button" class="dock-ghost-btn icon-chip" id="focus-btn" aria-pressed="false" title="Mode Fokus Layar Penuh (F)">
+            <span>Fokus</span>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="shuffle-deck-btn"
+          id="shuffle-btn"
+          aria-label="Kocok ulang dek kartu (klik atau tahan)"
+          title="Klik untuk mengocok sekali, atau TAHAN untuk mengocok berulang hingga dilepas"
+        >
+          <span class="mini-deck" aria-hidden="true">
+            <img src="/images/back.webp" alt="" class="mini-deck-card c1" />
+            <img src="/images/back.webp" alt="" class="mini-deck-card c2" />
+            <img src="/images/back.webp" alt="" class="mini-deck-card c3" />
+          </span>
+          <span class="shuffle-btn-copy">
+            <strong>Kocok</strong>
+            <small>Klik / Tahan</small>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <div class="skin-popover" id="skin-popover" role="dialog" aria-label="Pengaturan Tema dan Skin" hidden>
+      <div class="skin-group">
+        <span class="skin-group-label">Tema Meja</span>
+        <div class="skin-grid" id="theme-options"></div>
+      </div>
+      <div class="skin-group">
+        <span class="skin-group-label">Punggung Kartu</span>
+        <div class="skin-grid" id="back-options"></div>
+      </div>
+      <div class="skin-group">
+        <span class="skin-group-label">Filter Kartu Depan</span>
+        <div class="skin-grid" id="filter-options"></div>
+      </div>
+      <div class="skin-group" id="ext-skin-section" hidden>
+        <span class="skin-group-label">Skin Eksternal (data/skins/)</span>
+        <div class="skin-grid" id="ext-skin-options"></div>
+      </div>
+    </div>
+
+    <nav class="topic-bar" id="topic-bar" aria-label="Fokus bacaan dan alat sesi">
+      <div class="topic-group">
+        <span class="topic-label">Fokus</span>
+        <div class="topic-chips" id="topic-chips" role="group" aria-label="Pilih topik"></div>
+      </div>
+
+      <div class="session-tools">
+        <label class="session-field" for="reader-name">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <path d="M5 20c1.4-3.6 4.1-5.4 7-5.4s5.6 1.8 7 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <input id="reader-name" type="text" maxlength="40" placeholder="Nama teman..." autocomplete="off" aria-label="Nama teman" />
+          <button type="button" id="reader-name-clear" class="field-clear-btn" aria-label="Hapus nama" hidden>✕</button>
+        </label>
+
+        <form class="quick-pick-form" id="quick-pick-form">
+          <label class="sr-only" for="quick-pick-input">Pilih kartu berdasarkan nomor</label>
+          <input id="quick-pick-input" type="text" inputmode="numeric" placeholder="No. 1–78" autocomplete="off" />
+          <button type="submit" class="quick-pick-btn">Pilih</button>
+        </form>
+      </div>
+    </nav>
+
+    <main class="table-surface" aria-label="Meja Bacaan Tarot">
+      <svg class="table-cloth-svg" viewBox="0 0 1600 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="astrolabe-fade" cx="50%" cy="46%" r="54%">
+            <stop offset="0%" stop-color="currentColor" stop-opacity="0.34" />
+            <stop offset="68%" stop-color="currentColor" stop-opacity="0.2" />
+            <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <g stroke="url(#astrolabe-fade)" fill="none">
+          <circle cx="800" cy="360" r="326" stroke-width="1.2" />
+          <circle cx="800" cy="360" r="298" stroke-width="0.9" stroke-dasharray="2 9" />
+          <circle cx="800" cy="360" r="248" stroke-width="1.1" />
+          <circle cx="800" cy="360" r="192" stroke-width="0.8" stroke-dasharray="8 6" />
+          <circle cx="800" cy="360" r="126" stroke-width="0.9" />
+          <path d="M800 34 L816 344 L1126 360 L816 376 L800 686 L784 376 L474 360 L784 344 Z" stroke-width="0.9" />
+          <path d="M570 130 L800 360 L1030 130 M570 590 L800 360 L1030 590" stroke-width="0.65" stroke-dasharray="4 8" />
+        </g>
+        <g stroke="currentColor" stroke-opacity="0.24" stroke-width="1.1" fill="none">
+          <path d="M44 104 C44 58 58 44 104 44 M64 114 C64 76 76 64 114 64" />
+          <circle cx="72" cy="72" r="4" />
+          <path d="M1556 104 C1556 58 1542 44 1496 44 M1536 114 C1536 76 1524 64 1486 64" />
+          <circle cx="1528" cy="72" r="4" />
+          <path d="M44 656 C44 702 58 716 104 716 M64 646 C64 684 76 696 114 696" />
+          <circle cx="72" cy="688" r="4" />
+          <path d="M1556 656 C1556 702 1542 716 1496 716 M1536 646 C1536 684 1524 696 1486 696" />
+          <circle cx="1528" cy="688" r="4" />
+        </g>
+        <g fill="currentColor" fill-opacity="0.16">
+          <path d="M190 326 A36 36 0 1 0 190 394 A28 28 0 1 1 190 326 Z" />
+          <path d="M1410 326 A36 36 0 1 1 1410 394 A28 28 0 1 0 1410 326 Z" />
+        </g>
+      </svg>
+      <canvas id="table-particles" class="mystic-canvas" aria-hidden="true"></canvas>
+
+      <section class="deck-section" id="deck-section" aria-label="Dek Kartu">
+        <div class="deck-board" id="deck-board"></div>
+      </section>
+
+      <section class="altar-strip" id="altar-strip" aria-label="Slot kartu terpilih"></section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Tarot data: Taro's Tarot (CC BY 4.0) · RWS/Marseille/Viéville/Wirth (Public Domain) · Soimoi Tarot by Mike Koz (CC BY 4.0)</span>
+      <span>Port Lab Lokal: 127.0.0.1:8766 · Shortcut: F (Fokus), M (Suara)</span>
+    </footer>
+  </div>
+
+  <div class="reading-stage" id="reading-stage" role="dialog" aria-modal="true" aria-label="Panggung Bacaan Kartu" hidden>
+    <div class="stage-ambient" aria-hidden="true"></div>
+    <button type="button" class="icon-btn stage-close-btn" id="stage-close-top" aria-label="Tutup panggung bacaan">✕</button>
+    <div class="stage-content" id="stage-content"></div>
+    <div class="stage-actions">
+      <button type="button" class="stage-btn" id="stage-close-btn">Tutup &amp; Lihat Meja</button>
+      <button type="button" class="stage-btn is-primary" id="stage-shuffle-btn">Kocok &amp; Tarik Lagi</button>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="history-backdrop" hidden></div>
+
+  <aside class="history-drawer" id="history-drawer" role="dialog" aria-modal="true" aria-labelledby="history-title" hidden>
+    <div class="drawer-header">
+      <div>
+        <h2 id="history-title">Riwayat Bacaan</h2>
+        <p class="drawer-subtitle">Disimpan di RAM · Otomatis bersih saat app ditutup</p>
+      </div>
+      <button type="button" class="icon-btn" id="history-close" aria-label="Tutup panel riwayat">✕</button>
+    </div>
+    <div class="history-search-wrap">
+      <input id="history-search" type="search" class="history-search-input" placeholder="Cari nama teman, topik, atau kartu..." aria-label="Cari riwayat" />
+    </div>
+    <div class="drawer-body" id="history-list"></div>
+    <div class="drawer-footer">
+      <p class="attribution-note">Tarot data: Taro's Tarot (CC BY 4.0) · RWS/Marseille/Viéville/Wirth (Public Domain) · Soimoi Tarot by Mike Koz (CC BY 4.0)</p>
+      <button type="button" class="pill-btn danger-btn" id="history-clear-btn">Hapus Semua</button>
+    </div>
+  </aside>
+
+  <aside class="grimoire-drawer" id="grimoire-drawer" role="dialog" aria-modal="true" aria-labelledby="grimoire-title" hidden>
+    <div class="drawer-header">
+      <div>
+        <h2 id="grimoire-title">Grimoire · 78 Kartu RWS</h2>
+        <p class="drawer-subtitle" id="grimoire-summary">0 / 78 Kartu Terbuka</p>
+      </div>
+      <button type="button" class="icon-btn" id="grimoire-close" aria-label="Tutup Grimoire">✕</button>
+    </div>
+    <div class="grimoire-toolbar">
+      <div class="grimoire-progress-track">
+        <span class="grimoire-progress-fill" id="grimoire-progress-fill"></span>
+      </div>
+      <div class="grimoire-filters" role="group" aria-label="Filter Grimoire">
+        <button type="button" class="grimoire-filter-btn is-active" data-grimoire-filter="all" aria-pressed="true">Semua</button>
+        <button type="button" class="grimoire-filter-btn" data-grimoire-filter="unlocked" aria-pressed="false">Terbuka</button>
+        <button type="button" class="grimoire-filter-btn" data-grimoire-filter="locked" aria-pressed="false">Terkunci</button>
+      </div>
+    </div>
+    <div class="grimoire-body" id="grimoire-grid"></div>
+  </aside>
+
+  <dialog class="reveal-popup" id="reveal-popup" closedby="any" aria-labelledby="reveal-popup-title"></dialog>
+
+  <dialog class="card-modal" id="card-modal" aria-labelledby="card-modal-title">
+    <div class="card-modal-inner">
+      <button type="button" class="icon-btn modal-close" id="card-modal-close" aria-label="Tutup detail kartu">✕</button>
+      <div class="modal-art-wrap" id="modal-art-wrap">
+        <img id="modal-card-img" src="" alt="" class="modal-card-img card-front-img" />
+      </div>
+      <div class="modal-body" id="modal-card-body"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
