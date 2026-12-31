@@ -1,6 +1,13 @@
-# Undian Kartu Tarot (Rust Offline `.exe` · 78 Kartu RWS 1909)
+# Arcana Tarot Rust (Offline `.exe` · 78 Kartu RWS 1909)
+
+[![Release](https://img.shields.io/github/v/release/Iyanss12/arcana-tarot-rust?label=Release&color=2ea44f)](https://github.com/Iyanss12/arcana-tarot-rust/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20x64-0078D6.svg)](https://github.com/Iyanss12/arcana-tarot-rust/releases)
+[![Rust](https://img.shields.io/badge/Rust-Zero%20External%20Crates-orange.svg)](Cargo.toml)
 
 Aplikasi Kartu Tarot mandiri berbasis Rust tanpa dependensi eksternal. Seluruh 78 gambar kartu depan Rider-Waite-Smith (1909), punggung kartu klasik *Roses & Lilies*, metadata `tarot-cards.json`, dan seluruh file antarmuka (`web/`) dibundel langsung ke dalam `tarot_rust.exe` melalui `build.rs` sehingga berjalan 100% offline cukup dengan klik dua kali.
+
+> **Unduh Langsung:** Tersedia binary siap pakai **`tarot_rust.exe`** (`v1` stabil) dan **`tarot_rust_lab.exe`** (`lab-v2` multi-deck) di [**Releases (Latest)**](https://github.com/Iyanss12/arcana-tarot-rust/releases/latest).
 
 ## Struktur Folder
 
@@ -57,6 +64,15 @@ F:\projects\tarot_rust\
 cargo +stable-x86_64-pc-windows-gnu build --release
 Copy-Item .\target\release\tarot_rust.exe .\tarot_rust.exe -Force
 ```
+
+---
+
+## Dokumentasi Terkait
+- [Gambaran Proyek (`PROJECT_OVERVIEW.md`)](PROJECT_OVERVIEW.md)
+- [Panduan Kontribusi (`CONTRIBUTING.md`)](CONTRIBUTING.md)
+- [Kebijakan Keamanan (`SECURITY.md`)](SECURITY.md)
+- [Riwayat Perubahan (`CHANGELOG.md`)](CHANGELOG.md)
+- [Lisensi MIT (`LICENSE`)](LICENSE)
 
 > Catatan: Target GNU dipakai karena folder Windows SDK (`C:\Program Files (x86)\Windows Kits\10\`) belum terpasang untuk target MSVC di PC ini.
 
