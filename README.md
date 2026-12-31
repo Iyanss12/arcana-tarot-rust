@@ -9,6 +9,12 @@ Aplikasi Kartu Tarot mandiri berbasis Rust tanpa dependensi eksternal. Seluruh 7
 
 > **Unduh Langsung:** Tersedia binary siap pakai **`tarot_rust.exe`** (`v1` stabil) dan **`tarot_rust_lab.exe`** (`lab-v2` multi-deck) di [**Releases (Latest)**](https://github.com/Iyanss12/arcana-tarot-rust/releases/latest).
 
+## Tampilan Aplikasi
+
+<p align="center">
+  <img src="assets/preview.png" width="90%" alt="Arcana Tarot Rust Preview">
+</p>
+
 ## Contoh Aset Kartu (RWS 1909)
 
 | Punggung Kartu (*Roses & Lilies*) | 00 · The Fool | 01 · The Magician | 02 · The High Priestess |
